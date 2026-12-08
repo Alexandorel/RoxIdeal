@@ -1,7 +1,20 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { login } from '../auth';
+import logo from '../assets/logo.jpg';
 import s from './Login.module.css';
+
+function Page({ children }) {
+  return (
+    <main className={s.page}>
+      <Link to="/" className={s.brand} aria-label="Roxideal — pagina principală">
+        <img src={logo} alt="" />
+        <span>Roxideal</span>
+      </Link>
+      {children}
+    </main>
+  );
+}
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -28,17 +41,17 @@ export default function Login() {
 
   if (user) {
     return (
-      <main className={`container ${s.page}`}>
+      <Page>
         <div className={s.card} role="status">
           <h1 className={s.title}>Bine ai venit, {user.firstName}!</h1>
           <Link to="/" className={s.back}>← Înapoi la magazin</Link>
         </div>
-      </main>
+      </Page>
     );
   }
 
   return (
-    <main className={`container ${s.page}`}>
+    <Page>
       <form className={s.card} onSubmit={onSubmit} noValidate>
         <h1 className={s.title}>Autentificare</h1>
 
@@ -78,6 +91,6 @@ export default function Login() {
           {sending ? 'Se trimite…' : 'Intră în cont'}
         </button>
       </form>
-    </main>
+    </Page>
   );
 }
