@@ -94,7 +94,87 @@
   padding: 10px;
   min-height: 44px;
   box-sizing: border-box;
+  border: 0;
+  background: none;
+  cursor: pointer;
 }
+
+.accountWrap { position: relative; }
+
+.accountMenu {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: -12px;
+  z-index: 10;
+  width: 340px;
+  max-width: calc(100vw - 24px);
+  background: var(--white);
+  color: var(--ink);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgb(5 11 17 / 0.22);
+}
+
+/* săgeata spre buton */
+.accountMenu::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 30px;
+  width: 14px;
+  height: 14px;
+  background: var(--white);
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+
+.menuIntro {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+}
+
+.menuIntro svg {
+  flex: none;
+  color: var(--brown-2);
+}
+
+.menuIntro p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.menuActions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 20px;
+  background: var(--bg);
+  border-radius: 0 0 8px 8px;
+}
+
+.menuLogin {
+  padding: 12px 22px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.menuLogin:hover {
+  background: var(--brown);
+  color: var(--white);
+}
+
+.menuRegister {
+  font-weight: 600;
+  color: var(--brown-2);
+  text-decoration: none;
+}
+
+.menuRegister:hover { text-decoration: underline; }
 
 .favs {
   display: flex;

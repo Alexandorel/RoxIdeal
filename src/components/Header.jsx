@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { catUrl } from '../format';
 import { useShop } from '../ShopContext';
@@ -12,6 +13,21 @@ export default function Header() {
   const cat = params.get('cat') || 'toate';
   const favCount = Object.keys(favs).length;
   const cartCount = 0;
+  const [open, setOpen] = useState(false);
+  const accountRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (e) => {
+      if (e.key === 'Escape' || (e.type === 'mousedown' && !accountRef.current.contains(e.target))) setOpen(false);
+    };
+    document.addEventListener('mousedown', close);
+    document.addEventListener('keydown', close);
+    return () => {
+      document.removeEventListener('mousedown', close);
+      document.removeEventListener('keydown', close);
+    };
+  }, [open]);
 
   const toShop = (p, replace) => navigate({ pathname: '/', search: p.toString() }, { replace });
   const onSearch = (e) => {
@@ -38,10 +54,24 @@ export default function Header() {
             </button>
           </form>
           <div className={s.actions}>
-            <a href="#cont" className={s.account}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
-              Contul meu
-            </a>
+            <div className={s.accountWrap} ref={accountRef}>
+              <button type="button" className={s.account} aria-expanded={open} aria-controls="account-menu" onClick={() => setOpen((o) => !o)}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
+                Contul meu
+              </button>
+              {open && (
+                <div id="account-menu" className={s.accountMenu}>
+                  <div className={s.menuIntro}>
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="10" r="3.2" /><path d="M6.2 18.6c1.3-2.3 3.4-3.6 5.8-3.6s4.5 1.3 5.8 3.6" /></svg>
+                    <p>Intră în contul tău Roxideal pentru a comanda mai rapid și a-ți urmări comenzile.</p>
+                  </div>
+                  <div className={s.menuActions}>
+                    <Link to="/login" className={s.menuLogin} onClick={() => setOpen(false)}>Intră în cont</Link>
+                    <Link to="/register" className={s.menuRegister} onClick={() => setOpen(false)}>Cont nou</Link>
+                  </div>
+                </div>
+              )}
+            </div>
             <Link to="/?fav=1" className={s.favs} aria-label={`Favorite, ${favCount} produse`}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
               Favorite ({favCount})
