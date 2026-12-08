@@ -38,10 +38,10 @@ export default function Header() {
             </button>
           </form>
           <div className={s.actions}>
-            <a href="#cont" className={s.account}>
+            <Link to="/login" className={s.account}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
               Contul meu
-            </a>
+            </Link>
             <Link to="/?fav=1" className={s.favs} aria-label={`Favorite, ${favCount} produse`}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
               Favorite ({favCount})
