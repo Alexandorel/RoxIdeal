@@ -1,4 +1,5 @@
 import { BrowserRouter, Outlet, Route, Routes } from 'react-router-dom';
+import { AuthProvider } from './AuthContext';
 import { ShopProvider } from './ShopContext';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -19,15 +20,17 @@ function ShopLayout() {
 export default function App() {
   return (
     <BrowserRouter>
-      <ShopProvider>
-        <Routes>
-          <Route element={<ShopLayout />}>
-            <Route path="/" element={<Shop />} />
-            <Route path="/produs/:id" element={<ProductDetail />} />
-          </Route>
-          <Route path="/login" element={<Login />} />
-        </Routes>
-      </ShopProvider>
+      <AuthProvider>
+        <ShopProvider>
+          <Routes>
+            <Route element={<ShopLayout />}>
+              <Route path="/" element={<Shop />} />
+              <Route path="/produs/:id" element={<ProductDetail />} />
+            </Route>
+            <Route path="/login" element={<Login />} />
+          </Routes>
+        </ShopProvider>
+      </AuthProvider>
     </BrowserRouter>
   );
 }
