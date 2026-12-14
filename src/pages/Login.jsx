@@ -1,8 +1,11 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { login } from '../auth';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
+import { useAuth } from '../AuthContext';
 import logo from '../assets/logo.jpg';
 import s from './Login.module.css';
+
+// only "/..", not "//.."
+export const safeNext = (path) => (/^\/(?![/\\])/.test(path ?? '') ? path : '/');
 
 function Page({ children }) {
   return (
@@ -22,7 +25,8 @@ export default function Login() {
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');
   const [sending, setSending] = useState(false);
-  const [user, setUser] = useState(null);
+  const { user, login } = useAuth();
+  const [params] = useSearchParams();
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -30,7 +34,7 @@ export default function Login() {
     setErrors({});
     setMessage('');
     try {
-      setUser(await login(email, password));
+      await login(email, password);
     } catch (err) {
       setErrors(err.errors || {});
       setMessage(err.message);
@@ -39,16 +43,8 @@ export default function Login() {
     }
   };
 
-  if (user) {
-    return (
-      <Page>
-        <div className={s.card} role="status">
-          <h1 className={s.title}>Bine ai venit, {user.firstName}!</h1>
-          <Link to="/" className={s.back}>← Înapoi la magazin</Link>
-        </div>
-      </Page>
-    );
-  }
+  // already logged in => redirect
+  if (user) return <Navigate to={safeNext(params.get('next'))} replace />;
 
   return (
     <Page>
