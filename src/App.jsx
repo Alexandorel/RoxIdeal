@@ -6,6 +6,7 @@ import Footer from './components/Footer';
 import Shop from './pages/Shop';
 import ProductDetail from './pages/ProductDetail';
 import Login from './pages/Login';
+import Register from './pages/Register';
 
 function ShopLayout() {
   return (
@@ -28,6 +29,7 @@ export default function App() {
               <Route path="/produs/:id" element={<ProductDetail />} />
             </Route>
             <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
           </Routes>
         </ShopProvider>
       </AuthProvider>
