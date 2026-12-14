@@ -1,23 +1,12 @@
 import { useState } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
-import logo from '../assets/logo.jpg';
-import s from './Login.module.css';
+import AuthLayout from '../components/AuthLayout';
+import PasswordInput from '../components/PasswordInput';
+import s from '../components/AuthLayout.module.css';
 
 // only "/..", not "//.."
 export const safeNext = (path) => (/^\/(?![/\\])/.test(path ?? '') ? path : '/');
-
-function Page({ children }) {
-  return (
-    <main className={s.page}>
-      <Link to="/" className={s.brand} aria-label="Roxideal — pagina principală">
-        <img src={logo} alt="" />
-        <span>Roxideal</span>
-      </Link>
-      {children}
-    </main>
-  );
-}
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -46,19 +35,29 @@ export default function Login() {
   // already logged in => redirect
   if (user) return <Navigate to={safeNext(params.get('next'))} replace />;
 
+  const search = params.toString();
+
   return (
-    <Page>
-      <form className={s.card} onSubmit={onSubmit} noValidate>
+    <AuthLayout
+      title="Excelența începe cu materialele potrivite."
+      subtitle="Soluții moderne pentru amenajări cu personalitate și finisaje de excepție."
+    >
+      <div className={s.intro}>
         <h1 className={s.title}>Autentificare</h1>
+        <p className={s.lead}>Intră în cont cu emailul și parola.</p>
+      </div>
 
-        {message && <p className={s.alert} role="alert">{message}</p>}
+      {message && <p className={s.alert} role="alert">{message}</p>}
 
+      <form className={s.form} onSubmit={onSubmit} noValidate>
         <div className={s.field}>
           <label htmlFor="email">Email</label>
           <input
             id="email"
             type="email"
+            className={s.input}
             autoComplete="email"
+            placeholder="nume@exemplu.ro"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -70,9 +69,8 @@ export default function Login() {
 
         <div className={s.field}>
           <label htmlFor="password">Parolă</label>
-          <input
+          <PasswordInput
             id="password"
-            type="password"
             autoComplete="current-password"
             required
             value={password}
@@ -87,6 +85,9 @@ export default function Login() {
           {sending ? 'Se trimite…' : 'Intră în cont'}
         </button>
       </form>
-    </Page>
+
+      <p className={s.divider}>Prima dată pe Roxideal?</p>
+      <Link to={search ? `/register?${search}` : '/register'} className={s.secondary}>Creează un cont nou</Link>
+    </AuthLayout>
   );
 }
