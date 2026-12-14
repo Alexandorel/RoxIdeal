@@ -156,7 +156,9 @@
 
 .menuLogin {
   padding: 12px 22px;
+  border: 0;
   border-radius: 6px;
+  cursor: pointer;
   background: var(--ink);
   color: var(--white);
   font-weight: 600;
