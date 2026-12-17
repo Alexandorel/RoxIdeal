@@ -10,7 +10,7 @@ const readCookie = (name) =>
 const fail = (status, errors = {}, message = MESSAGES[status]) =>
   Object.assign(new Error(message || 'A apărut o eroare. Încearcă din nou.'), { status, errors });
 
-async function send(method, url, body) {
+export async function send(method, url, body, messages = MESSAGES) {
   let res;
   try {
     if (method !== 'GET' && !readCookie('XSRF-TOKEN')) await fetch('/api/auth/csrf');
@@ -28,7 +28,7 @@ async function send(method, url, body) {
     throw fail(429, {}, `Prea multe încercări. Încearcă din nou peste ${minutes} min.`);
   }
   const problem = await res.json().catch(() => ({}));
-  throw fail(res.status, problem.errors);
+  throw fail(res.status, problem.errors, messages[res.status] ?? problem.detail);
 }
 
 export const login = (email, password) => send('POST', '/api/auth/web/login', { email, password });
