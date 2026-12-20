@@ -104,3 +104,18 @@
   align-items: center;
   gap: 6px;
 }
+
+.add:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.note {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--ok-text);
+}
+
+.note:empty { margin: 0; }
+
+.noteError { color: var(--error); }

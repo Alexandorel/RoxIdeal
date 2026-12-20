@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
 import { money } from '../format';
 import { useShop } from '../ShopContext';
+import { useAddToCart } from '../CartContext';
 import s from './ProductCard.module.css';
 
 export default function ProductCard({ p }) {
   const { favs, toggleFav } = useShop();
+  const { addToCart, adding, note } = useAddToCart(p.id);
   const isFav = !!favs[p.id];
   const url = `/produs/${p.id}`;
 
@@ -26,11 +28,12 @@ export default function ProductCard({ p }) {
         <div className={s.spec}>{p.spec}</div>
         <div className={s.foot}>
           <div><span className={s.price}>{money(p.price)}</span><span className={s.unit}> / {p.unit}</span></div>
-          <button type="button" className={s.add}>
+          <button type="button" className={s.add} onClick={addToCart} disabled={adding} aria-label={`Adaugă ${p.name} în coș`}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-            Adaugă
+            {adding ? 'Se adaugă…' : 'Adaugă'}
           </button>
         </div>
+        <p role="status" className={note?.error ? `${s.note} ${s.noteError}` : s.note}>{note?.text}</p>
       </div>
     </article>
   );

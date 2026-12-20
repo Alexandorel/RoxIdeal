@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { catUrl, money } from '../format';
 import { getJson, toProduct, useShop } from '../ShopContext';
+import { useAddToCart } from '../CartContext';
 import s from './ProductDetail.module.css';
 
 const messages = {
@@ -15,6 +16,7 @@ export default function ProductDetail() {
   const { favs, toggleFav, finishes } = useShop();
   const [p, setP] = useState(null);
   const [status, setStatus] = useState('loading');
+  const { addToCart, adding, note } = useAddToCart(p?.id);
 
   useEffect(() => {
     let alive = true;
@@ -80,11 +82,14 @@ export default function ProductDetail() {
           </dl>
 
           <div className={s.actions}>
-            <button type="button" className={s.add}>Adaugă în coș</button>
+            <button type="button" className={s.add} onClick={addToCart} disabled={adding}>
+              {adding ? 'Se adaugă…' : 'Adaugă în coș'}
+            </button>
             <button type="button" className={s.fav} onClick={() => toggleFav(p.id)} aria-pressed={isFav}>
               {isFav ? '♥ Salvat la favorite' : '♡ Adaugă la favorite'}
             </button>
           </div>
+          <p role="status" className={note?.error ? `${s.note} ${s.noteError}` : s.note}>{note?.text}</p>
         </div>
       </div>
 
