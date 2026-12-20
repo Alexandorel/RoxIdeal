@@ -55,3 +55,26 @@ export function CartProvider({ children }) {
 }
 
 export const useCart = () => useContext(CartContext);
+
+export function useAddToCart(productId) {
+  const { add } = useCart();
+  const [adding, setAdding] = useState(false);
+  const [note, setNote] = useState(null);
+
+  const addToCart = async () => {
+    setAdding(true);
+    setNote(null);
+    try {
+      const cart = await add(productId);
+      const quantity = cart?.items.find((i) => i.productId === productId)?.quantity;
+      if (quantity) setNote({ productId, text: `Adăugat în coș · ${quantity} în coș` });
+    } catch (err) {
+      setNote({ productId, error: true, text: err.message });
+    } finally {
+      setAdding(false);
+    }
+  };
+
+  // pe ProductDetail, mesajul produsului anterior nu rămâne afișat după navigare la alt produs
+  return { addToCart, adding, note: note?.productId === productId ? note : null };
+}

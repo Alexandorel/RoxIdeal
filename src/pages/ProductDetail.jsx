@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { catUrl, money } from '../format';
 import { getJson, toProduct, useShop } from '../ShopContext';
-import { useCart } from '../CartContext';
+import { useAddToCart } from '../CartContext';
 import s from './ProductDetail.module.css';
 
 const messages = {
@@ -16,14 +16,11 @@ export default function ProductDetail() {
   const { favs, toggleFav, finishes } = useShop();
   const [p, setP] = useState(null);
   const [status, setStatus] = useState('loading');
-  const { add } = useCart();
-  const [adding, setAdding] = useState(false);
-  const [note, setNote] = useState(null);
+  const { addToCart, adding, note } = useAddToCart(p?.id);
 
   useEffect(() => {
     let alive = true;
     setStatus('loading');
-    setNote(null);
     getJson(`/api/products/${id}`)
       .then((data) => {
         if (!alive) return;
@@ -44,20 +41,6 @@ export default function ProductDetail() {
       </main>
     );
   }
-
-  const addToCart = async () => {
-    setAdding(true);
-    setNote(null);
-    try {
-      const cart = await add(p.id);
-      const quantity = cart?.items.find((i) => i.productId === p.id)?.quantity;
-      if (quantity) setNote({ text: `Adăugat în coș · ${quantity} în coș` });
-    } catch (err) {
-      setNote({ error: true, text: err.message });
-    } finally {
-      setAdding(false);
-    }
-  };
 
   const isFav = !!favs[p.id];
   const finish = finishes.find((f) => f.id === p.finish);
