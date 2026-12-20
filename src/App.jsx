@@ -6,6 +6,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import Shop from './pages/Shop';
 import ProductDetail from './pages/ProductDetail';
+import Cart from './pages/Cart';
 import Login from './pages/Login';
 import Register from './pages/Register';
 
@@ -29,6 +30,7 @@ export default function App() {
               <Route element={<ShopLayout />}>
                 <Route path="/" element={<Shop />} />
                 <Route path="/produs/:id" element={<ProductDetail />} />
+                <Route path="/cos" element={<Cart />} />
               </Route>
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
