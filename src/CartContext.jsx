@@ -1,0 +1,57 @@
+import { createContext, useContext, useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from './AuthContext';
+import * as api from './cart';
+
+const CartContext = createContext(null);
+
+const EMPTY = { items: [], count: 0, total: 0 };
+
+export function CartProvider({ children }) {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  const { pathname, search } = useLocation();
+  const [cart, setCart] = useState(null);
+
+  useEffect(() => {
+    if (user === undefined) return;
+    if (user === null) {
+      setCart(null);
+      return;
+    }
+    let ignore = false;
+    api.getCart().then((c) => !ignore && setCart(c), () => {});
+    return () => { ignore = true; };
+  }, [user]);
+
+  const toLogin = () => navigate(`/login?next=${encodeURIComponent(pathname + search)}`);
+
+  const run = async (call) => {
+    if (!user) return toLogin();
+    try {
+      const next = (await call()) ?? EMPTY;
+      setCart(next);
+      return next;
+    } catch (err) {
+      // tokenul a expirat: fără logout(), Login.jsx ar vedea user-ul vechi și ne-ar trimite înapoi
+      if (err.status !== 401) throw err;
+      await logout();
+      toLogin();
+    }
+  };
+
+  const quantityOf = (productId) => cart?.items.find((i) => i.productId === productId)?.quantity ?? 0;
+
+  const add = (productId) => run(() => api.setQuantity(productId, quantityOf(productId) + 1));
+  const setQuantity = (productId, quantity) => run(() => api.setQuantity(productId, quantity));
+  const remove = (productId) => run(() => api.removeItem(productId));
+  const clear = () => run(api.clearCart);
+
+  return (
+    <CartContext.Provider value={{ cart, add, setQuantity, remove, clear }}>
+      {children}
+    </CartContext.Provider>
+  );
+}
+
+export const useCart = () => useContext(CartContext);

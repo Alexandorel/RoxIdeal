@@ -1,5 +1,6 @@
 import { BrowserRouter, Outlet, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './AuthContext';
+import { CartProvider } from './CartContext';
 import { ShopProvider } from './ShopContext';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -22,16 +23,18 @@ export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <ShopProvider>
-          <Routes>
-            <Route element={<ShopLayout />}>
-              <Route path="/" element={<Shop />} />
-              <Route path="/produs/:id" element={<ProductDetail />} />
-            </Route>
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
-          </Routes>
-        </ShopProvider>
+        <CartProvider>
+          <ShopProvider>
+            <Routes>
+              <Route element={<ShopLayout />}>
+                <Route path="/" element={<Shop />} />
+                <Route path="/produs/:id" element={<ProductDetail />} />
+              </Route>
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
+            </Routes>
+          </ShopProvider>
+        </CartProvider>
       </AuthProvider>
     </BrowserRouter>
   );

@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-do
 import { catUrl } from '../format';
 import { useShop } from '../ShopContext';
 import { useAuth } from '../AuthContext';
+import { useCart } from '../CartContext';
 import logo from '../assets/logo.jpg';
 import s from './Header.module.css';
 
@@ -14,7 +15,8 @@ export default function Header() {
   const { user, logout } = useAuth();
   const cat = params.get('cat') || 'toate';
   const favCount = Object.keys(favs).length;
-  const cartCount = 0;
+  const { cart } = useCart();
+  const cartCount = cart?.count ?? 0;
   const [open, setOpen] = useState(false);
   const accountRef = useRef(null);
 
