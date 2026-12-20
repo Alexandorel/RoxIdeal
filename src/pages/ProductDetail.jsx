@@ -80,11 +80,14 @@ export default function ProductDetail() {
           </dl>
 
           <div className={s.actions}>
-            <button type="button" className={s.add}>Adaugă în coș</button>
+            <button type="button" className={s.add} onClick={addToCart} disabled={adding}>
+              {adding ? 'Se adaugă…' : 'Adaugă în coș'}
+            </button>
             <button type="button" className={s.fav} onClick={() => toggleFav(p.id)} aria-pressed={isFav}>
               {isFav ? '♥ Salvat la favorite' : '♡ Adaugă la favorite'}
             </button>
           </div>
+          <p role="status" className={note?.error ? `${s.note} ${s.noteError}` : s.note}>{note?.text}</p>
         </div>
       </div>
 
