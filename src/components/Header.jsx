@@ -4,6 +4,7 @@ import { catUrl } from '../format';
 import { useShop } from '../ShopContext';
 import { useAuth } from '../AuthContext';
 import { useCart } from '../CartContext';
+import CartDrawer from './CartDrawer';
 import logo from '../assets/logo.jpg';
 import s from './Header.module.css';
 
@@ -18,6 +19,7 @@ export default function Header() {
   const { cart } = useCart();
   const cartCount = cart?.count ?? 0;
   const [open, setOpen] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
   const accountRef = useRef(null);
 
   useEffect(() => {
@@ -88,11 +90,13 @@ export default function Header() {
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
               Favorite ({favCount})
             </Link>
-            <Link to="/cos" className={s.cart} aria-label={`Coșul de cumpărături, ${cartCount} produse`}>
+            <button type="button" className={s.cart} aria-haspopup="dialog" onClick={() => setCartOpen(true)}
+                    aria-label={`Coșul de cumpărături, ${cartCount} produse`}>
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2" /><circle cx="9.5" cy="20" r="1.3" /><circle cx="17.5" cy="20" r="1.3" /></svg>
               Coș
               <span className={s.badge}>{cartCount}</span>
-            </Link>
+            </button>
+            <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
           </div>
         </div>
         <nav aria-label="Categorii" className={s.nav}>

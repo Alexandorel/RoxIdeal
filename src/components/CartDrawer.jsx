@@ -1,0 +1,71 @@
+import { useEffect, useRef } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { useAuth } from '../AuthContext';
+import { useCart } from '../CartContext';
+import { money } from '../format';
+import s from './CartDrawer.module.css';
+
+export default function CartDrawer({ open, onClose }) {
+  const ref = useRef(null);
+  const { user } = useAuth();
+  const { cart } = useCart();
+  const { pathname, search } = useLocation();
+
+  useEffect(() => {
+    const dialog = ref.current;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
+  }, [open]);
+
+  let body;
+  if (user === null) {
+    body = (
+      <div className={s.empty}>
+        <p>Intră în cont ca să vezi coșul.</p>
+        <Link to={`/login?next=${encodeURIComponent(pathname + search)}`} className={s.primary} onClick={onClose}>
+          Intră în cont
+        </Link>
+      </div>
+    );
+  } else if (!cart) {
+    body = <p className={s.empty} role="status">Se încarcă…</p>;
+  } else if (cart.items.length === 0) {
+    body = <p className={s.empty}>Coșul tău e gol.</p>;
+  } else {
+    body = (
+      <>
+        <ul className={s.list}>
+          {cart.items.map((i) => (
+            <li key={i.productId} className={s.item}>
+              <div className={`sw ${i.swatch} ${s.swatch}`} />
+              <div className={s.info}>
+                <Link to={`/produs/${i.productId}`} className={s.name} onClick={onClose}>{i.name}</Link>
+                <div className={s.meta}>{i.quantity} × {money(i.price)}</div>
+              </div>
+              <div className={s.subtotal}>{money(i.subtotal)}</div>
+            </li>
+          ))}
+        </ul>
+        <div className={s.foot}>
+          <div className={s.total}><span>Total</span><span>{money(cart.total)}</span></div>
+          <Link to="/cos" className={s.primary} onClick={onClose}>Vezi coșul</Link>
+          <button type="button" className={s.secondary} onClick={onClose}>Continuă cumpărăturile</button>
+        </div>
+      </>
+    );
+  }
+
+  return (
+    // click on dialog
+    <dialog ref={ref} className={s.drawer} aria-labelledby="cart-drawer-title" onClose={onClose}
+            onClick={(e) => e.target === ref.current && onClose()}>
+      <div className={s.panel}>
+        <div className={s.head}>
+          <h2 id="cart-drawer-title" className={s.title}>Coșul tău</h2>
+          <button type="button" className={s.close} onClick={onClose} aria-label="Închide coșul">×</button>
+        </div>
+        {body}
+      </div>
+    </dialog>
+  );
+}
