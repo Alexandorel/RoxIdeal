@@ -1,0 +1,71 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px 16px;
+  margin-bottom: 18px;
+}
+
+.textarea {
+  height: auto;
+  min-height: 120px;
+  padding: 12px 14px;
+  resize: vertical;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+.swatchRow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.swatch {
+  flex: 0 0 48px;
+  height: 48px;
+  border: 1px solid var(--line-2);
+  border-radius: 6px;
+}
+
+.specRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 48px;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.specError { grid-column: 1 / -1; }
+
+.remove,
+.addSpec {
+  border: 1px solid var(--line-2);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.remove:hover { color: var(--error); border-color: var(--error); }
+
+.addSpec {
+  height: 44px;
+  padding: 0 16px;
+  font-weight: 600;
+}
+
+.addSpec:hover { background: var(--bg); }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.actions button { width: auto; padding: 0 28px; }
+
+@media (max-width: 560px) {
+  .specRow { grid-template-columns: 1fr 48px; }
+  .specRow input:nth-child(2) { grid-row: 2; }
+}
