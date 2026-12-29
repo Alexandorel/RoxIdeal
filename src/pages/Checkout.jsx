@@ -57,6 +57,7 @@ export default function Checkout() {
       <Status title={`Comanda nr. ${order.id} a fost plasată`}>
         <p className={s.text}>Total: <strong>{money(order.total)}</strong></p>
         <p className={s.text}>Livrare: {d.fullName}, {d.address}, {d.city}, {d.county}</p>
+        <Link to={`/comenzi#comanda-${order.id}`} className={c.checkout}>Vezi comanda</Link>
         <Link to="/" className={c.back}>← Înapoi la catalog</Link>
       </Status>
     );

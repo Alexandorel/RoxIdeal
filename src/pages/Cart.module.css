@@ -140,6 +140,7 @@
   align-items: center;
   justify-content: center;
   height: 52px;
+  padding: 0 28px;
   border-radius: 6px;
   background: var(--ink);
   color: var(--white);

@@ -48,8 +48,14 @@ export function CartProvider({ children }) {
   const clear = () => run(api.clearCart);
   const refresh = () => run(api.getCart);
 
+  // added: opened by "Adaugă în coș"
+  const [drawer, setDrawer] = useState({ open: false, added: false });
+  const openDrawer = (added = false) => setDrawer({ open: true, added });
+  const closeDrawer = () => setDrawer({ open: false, added: false });
+
   return (
-    <CartContext.Provider value={{ cart, add, setQuantity, remove, clear, refresh }}>
+    <CartContext.Provider
+      value={{ cart, add, setQuantity, remove, clear, refresh, drawer, openDrawer, closeDrawer }}>
       {children}
     </CartContext.Provider>
   );
@@ -58,7 +64,7 @@ export function CartProvider({ children }) {
 export const useCart = () => useContext(CartContext);
 
 export function useAddToCart(productId) {
-  const { add } = useCart();
+  const { add, openDrawer } = useCart();
   const [adding, setAdding] = useState(false);
   const [note, setNote] = useState(null);
 
@@ -66,9 +72,8 @@ export function useAddToCart(productId) {
     setAdding(true);
     setNote(null);
     try {
-      const cart = await add(productId);
-      const quantity = cart?.items.find((i) => i.productId === productId)?.quantity;
-      if (quantity) setNote({ productId, text: `Adăugat în coș · ${quantity} în coș` });
+      // no cart back = redirected to login
+      if (await add(productId)) openDrawer(true);
     } catch (err) {
       setNote({ productId, error: true, text: err.message });
     } finally {
