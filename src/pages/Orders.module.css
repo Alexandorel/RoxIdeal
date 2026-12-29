@@ -1,0 +1,138 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.order {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  padding: 18px 24px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.summary::-webkit-details-marker { display: none; }
+
+.summary::after {
+  content: '▾';
+  color: var(--muted);
+  transition: transform 0.15s;
+}
+
+.order[open] .summary::after { transform: rotate(180deg); }
+
+.summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+
+.number { font-weight: 700; }
+
+.muted {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.total {
+  margin-left: auto;
+  font-weight: 700;
+}
+
+.status {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.PLACED { background: var(--sand); color: var(--brown); }
+.CONFIRMED { border: 1px solid var(--gold); color: var(--brown-2); }
+.DELIVERED { background: var(--ok-bg); color: var(--ok-text); }
+.CANCELLED { background: var(--line-3); color: var(--muted); text-decoration: line-through; }
+
+.body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+  padding: 16px 24px 24px;
+  border-top: 1px solid var(--line);
+}
+
+.items {
+  flex: 1 1 420px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line-3);
+}
+
+.item:last-child { border-bottom: 0; }
+
+.info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.name {
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.subtotal {
+  min-width: 100px;
+  text-align: right;
+  font-weight: 600;
+}
+
+.delivery {
+  flex: 0 1 280px;
+  font-size: 14px;
+}
+
+.delivery p {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.heading {
+  margin: 0;
+  font-size: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .summary::after { transition: none; }
+}
+
+@media (max-width: 640px) {
+  .summary { padding: 16px; }
+  .total { margin-left: 0; }
+  .body { padding: 16px; }
+  .item { grid-template-columns: 1fr auto; }
+  .qty { grid-row: 2; }
+  .subtotal { grid-row: 1 / span 2; grid-column: 2; min-width: 0; }
+}

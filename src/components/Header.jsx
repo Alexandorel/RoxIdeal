@@ -75,7 +75,10 @@ export default function Header() {
                   </div>
                   <div className={s.menuActions}>
                     {user ? (
-                      <button type="button" className={s.menuLogin} onClick={() => { setOpen(false); logout(); }}>Ieșire</button>
+                      <>
+                        <Link to="/comenzi" className={s.menuLogin} onClick={() => setOpen(false)}>Comenzile mele</Link>
+                        <button type="button" className={s.menuRegister} onClick={() => { setOpen(false); logout(); }}>Ieșire</button>
+                      </>
                     ) : (
                       <>
                         <Link to="/login" className={s.menuLogin} onClick={() => setOpen(false)}>Intră în cont</Link>

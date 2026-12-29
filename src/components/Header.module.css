@@ -171,6 +171,11 @@
 }
 
 .menuRegister {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
   font-weight: 600;
   color: var(--brown-2);
   text-decoration: none;
