@@ -46,9 +46,10 @@ export function CartProvider({ children }) {
   const setQuantity = (productId, quantity) => run(() => api.setQuantity(productId, quantity));
   const remove = (productId) => run(() => api.removeItem(productId));
   const clear = () => run(api.clearCart);
+  const refresh = () => run(api.getCart);
 
   return (
-    <CartContext.Provider value={{ cart, add, setQuantity, remove, clear }}>
+    <CartContext.Provider value={{ cart, add, setQuantity, remove, clear, refresh }}>
       {children}
     </CartContext.Provider>
   );
