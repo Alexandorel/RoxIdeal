@@ -11,7 +11,10 @@
   border-radius: 8px;
   background: var(--white);
   color: var(--muted);
+  text-decoration: none;
 }
+
+.stat:hover { border-color: var(--line-2); box-shadow: 0 2px 8px rgb(0 0 0 / 6%); }
 
 .stat strong {
   display: block;

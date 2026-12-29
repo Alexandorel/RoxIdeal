@@ -8,6 +8,9 @@ const MESSAGES = {
   409: 'Există deja un produs cu acest cod.',
 };
 
+// below this, stock counts as low (dashboard + product filters)
+export const LOW_STOCK = 5;
+
 export const getProducts = () => send('GET', '/api/products', undefined, MESSAGES);
 
 // ShopContext keeps only slugs; the form needs numeric ids

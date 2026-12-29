@@ -89,6 +89,9 @@ export default function Header() {
                     <ul className={s.menuList}>
                       <li><Link to="/cont" className={s.menuItem} onClick={closeMenu}>Contul meu</Link></li>
                       <li><Link to="/comenzi" className={s.menuItem} onClick={closeMenu}>Comenzile mele</Link></li>
+                      {user.role === 'ADMIN' && (
+                        <li><Link to="/admin" className={s.menuItem} onClick={closeMenu}>Administrare</Link></li>
+                      )}
                       <li className={s.menuSep}>
                         <button type="button" className={`${s.menuItem} ${s.menuLogout}`}
                                 onClick={async () => { closeMenu(); await logout(); navigate('/login'); }}>Ieșire</button>

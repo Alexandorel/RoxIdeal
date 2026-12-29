@@ -20,7 +20,59 @@
 
 .add:hover { background: var(--brown); color: var(--white); }
 
-.search { max-width: 420px; }
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+}
+
+.searchField { grid-column: span 2; }
+
+@media (max-width: 560px) {
+  .searchField { grid-column: auto; }
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: -12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.clear {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brown-2);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clear:hover { text-decoration: underline; }
+
+.sortBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sortBtn:hover { color: var(--ink); }
+
+/* fixed width so headers don't shift when the arrow appears */
+.arrow {
+  display: inline-block;
+  width: 10px;
+  font-size: 10px;
+}
 
 /* phones: the table scrolls instead of squeezing */
 .scroll {

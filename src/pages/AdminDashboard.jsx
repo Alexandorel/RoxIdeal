@@ -1,13 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
-import { getProducts } from '../admin';
+import { LOW_STOCK, getProducts } from '../admin';
 import f from '../components/AuthLayout.module.css';
 import c from './Cart.module.css';
 import p from './AdminProducts.module.css';
 import s from './AdminDashboard.module.css';
-
-const LOW_STOCK = 5;
 
 export default function AdminDashboard() {
   const { logout } = useAuth();
@@ -38,11 +36,13 @@ export default function AdminDashboard() {
       ) : (
         <>
           <div className={s.stats}>
-            <div className={s.stat}><strong>{products.length}</strong> produse</div>
-            <div className={`${s.stat} ${empty ? s.bad : ''}`}><strong>{empty}</strong> fără stoc</div>
-            <div className={`${s.stat} ${low.length - empty ? s.warn : ''}`}>
+            <Link to="/admin/produse" className={s.stat}><strong>{products.length}</strong> produse</Link>
+            <Link to="/admin/produse?stoc=0" className={`${s.stat} ${empty ? s.bad : ''}`}>
+              <strong>{empty}</strong> fără stoc
+            </Link>
+            <Link to="/admin/produse?stoc=mic" className={`${s.stat} ${low.length - empty ? s.warn : ''}`}>
               <strong>{low.length - empty}</strong> stoc mic (sub {LOW_STOCK})
-            </div>
+            </Link>
           </div>
 
           <div className={s.shortcuts}>

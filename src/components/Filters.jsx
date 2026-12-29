@@ -1,10 +1,10 @@
 import { useShop } from '../ShopContext';
 import s from './Filters.module.css';
 
-export default function Filters({ cat, fin, stock, fav, set, reset }) {
+export default function Filters({ cat, fin, brands, brand, stock, fav, set, reset }) {
   const { products, categories, finishes } = useShop();
   const count = (id) => (id === 'toate' ? products.length : products.filter((p) => p.cat === id).length);
-  const toggleFin = (id) => set('fin', (fin.includes(id) ? fin.filter((x) => x !== id) : [...fin, id]).join(','));
+  const toggle = (key, list, id) => set(key, (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]).join(','));
 
   return (
     <aside aria-label="Filtre" className={s.panel}>
@@ -25,13 +25,25 @@ export default function Filters({ cat, fin, stock, fav, set, reset }) {
         <div className={s.label}>Finisaj</div>
         <div className={s.chips}>
           {finishes.map((f) => (
-            <button key={f.id} type="button" className={s.chip} aria-pressed={fin.includes(f.id)} onClick={() => toggleFin(f.id)}>
+            <button key={f.id} type="button" className={s.chip} aria-pressed={fin.includes(f.id)} onClick={() => toggle('fin', fin, f.id)}>
               <span className={`sw ${f.cls} ${s.dot}`} />
               {f.label}
             </button>
           ))}
         </div>
       </div>
+      {brands.length > 0 && (
+        <div className={s.group}>
+          <div className={s.label}>Brand</div>
+          <div className={s.chips}>
+            {brands.map((b) => (
+              <button key={b} type="button" className={s.chip} aria-pressed={brand.includes(b)} onClick={() => toggle('brand', brand, b)}>
+                {b}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       <div className={s.group}>
         <div className={s.label}>Disponibilitate</div>
         <label className={s.check}>

@@ -41,6 +41,9 @@ export default function Shop() {
   const q = (params.get('q') || '').trim();
   const finRaw = (params.get('fin') || '').split(',');
   const fin = finishes.map((f) => f.id).filter((id) => finRaw.includes(id));
+  const brands = [...new Set(products.map((p) => p.brand).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ro'));
+  const brandRaw = (params.get('brand') || '').split(',');
+  const brand = brands.filter((b) => brandRaw.includes(b));
   const stock = params.has('stoc');
   const fav = params.has('fav');
   const sort = params.get('sort') || 'rec';
@@ -57,15 +60,18 @@ export default function Shop() {
   const filtered = products.filter((p) =>
     (cat === 'toate' || p.cat === cat) &&
     (!fin.length || fin.includes(p.finish)) &&
+    (!brand.length || brand.includes(p.brand)) &&
     (!stock || p.stock) &&
     (!fav || favs[p.id]) &&
-    (!query || norm(`${p.name} ${p.brand} ${p.spec}`).includes(query)));
+    (!query || norm(`${p.name} ${p.brand ?? ''} ${p.spec ?? ''}`).includes(query)));
   const list = sorters[sort] ? [...filtered].sort(sorters[sort]) : filtered;
 
   const chips = [];
   if (q) chips.push({ label: `Căutare: „${q}”`, clear: () => set('q', '') });
   finishes.filter((f) => fin.includes(f.id)).forEach((f) =>
     chips.push({ label: f.label, clear: () => set('fin', fin.filter((x) => x !== f.id).join(',')) }));
+  brand.forEach((b) =>
+    chips.push({ label: b, clear: () => set('brand', brand.filter((x) => x !== b).join(',')) }));
   if (stock) chips.push({ label: 'În stoc', clear: () => set('stoc', '') });
   if (fav) chips.push({ label: 'Favorite', clear: () => set('fav', '') });
 
@@ -82,7 +88,7 @@ export default function Shop() {
             <p>Panouri riflate, tencuieli decorative și vopsele San Marco, plus tot ce îți trebuie pentru montaj — comandate online, livrate la șantier.</p>
             <div className={s.actions}>
               <Link to={catUrl('riflaje')} className={s.btnGold}>Vezi riflajele</Link>
-              <Link to={catUrl('sanmarco')} className={s.btnGhost}>Colecția San Marco</Link>
+              <Link to="/?brand=San%20Marco" className={s.btnGhost}>Colecția San Marco</Link>
             </div>
           </div>
           <div className={s.heroArt}>
@@ -109,7 +115,7 @@ export default function Shop() {
       </section>
 
       <section className={`container ${s.catalog}`}>
-        <Filters cat={cat} fin={fin} stock={stock} fav={fav} set={set} reset={reset} />
+        <Filters cat={cat} fin={fin} brands={brands} brand={brand} stock={stock} fav={fav} set={set} reset={reset} />
         <div className={s.results}>
           <div className={s.toolbar}>
             <div>
@@ -186,7 +192,7 @@ export default function Shop() {
             <h2 className={`${s.h2} ${s.tight}`}>Finisaje decorative italiene, alese împreună cu tine.</h2>
             <p>Tencuieli decorative și vopsele de interior San Marco, cu recomandări de nuanță pentru spațiul tău.</p>
             <div className={s.actions}>
-              <Link to={catUrl('sanmarco')} className={s.btnDark}>Vezi produsele San Marco</Link>
+              <Link to="/?brand=San%20Marco" className={s.btnDark}>Vezi produsele San Marco</Link>
               <a href={whatsappUrl('Bună ziua! Aș dori consultanță pentru finisajele San Marco.')}
                  target="_blank" rel="noopener noreferrer" className={s.btnOutline}
                  aria-label="Cere consultanță pe WhatsApp (se deschide într-o filă nouă)">Cere consultanță</a>

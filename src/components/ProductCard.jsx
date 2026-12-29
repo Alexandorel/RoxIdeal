@@ -23,7 +23,7 @@ export default function ProductCard({ p }) {
         <svg width="18" height="18" viewBox="0 0 24 24" fill={isFav ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
       </button>
       <div className={s.body}>
-        <div className={s.brand}>{p.brand}</div>
+        {p.brand && <div className={s.brand}>{p.brand}</div>}
         <Link to={url} className={s.name}>{p.name}</Link>
         <div className={s.spec}>{p.spec}</div>
         <div className={s.foot}>

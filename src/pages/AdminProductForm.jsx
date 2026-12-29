@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 import { useShop } from '../ShopContext';
 import { createProduct, getCategories, getFinishes, getProduct, updateProduct } from '../admin';
@@ -53,6 +53,8 @@ function ProductForm() {
   const { logout } = useAuth();
   const { reload } = useShop();
   const navigate = useNavigate();
+  // the list's filters and sort, so we return to the same view
+  const back = `/admin/produse${useLocation().state?.search ?? ''}`;
   const [form, setForm] = useState(id ? null : EMPTY);
   const [categories, setCategories] = useState([]);
   const [finishes, setFinishes] = useState([]);
@@ -124,7 +126,7 @@ function ProductForm() {
     try {
       const saved = id ? await updateProduct(id, body) : await createProduct(body);
       reload();
-      navigate('/admin/produse', { state: { notice: `Produs salvat: ${saved.name}` } });
+      navigate(back, { state: { notice: `Produs salvat: ${saved.name}` } });
     } catch (err) {
       fail(err);
       setSending(false);
@@ -135,7 +137,7 @@ function ProductForm() {
     return (
       <main className={`container ${c.page}`}>
         {message ? <p className={f.alert} role="alert">{message}</p> : <p role="status">Se încarcă produsul…</p>}
-        <Link to="/admin/produse" className={c.back}>← Înapoi la produse</Link>
+        <Link to={back} className={c.back}>← Înapoi la produse</Link>
       </main>
     );
   }
@@ -143,7 +145,7 @@ function ProductForm() {
   return (
     <main className={`container ${c.page}`}>
       <h1 className={c.title}>{id ? `Modifică: ${form.name}` : 'Produs nou'}</h1>
-      <Link to="/admin/produse" className={c.back}>← Înapoi la produse</Link>
+      <Link to={back} className={c.back}>← Înapoi la produse</Link>
 
       <form className={f.form} onSubmit={onSubmit} noValidate>
         {message && <p className={f.alert} role="alert">{message}</p>}
@@ -236,7 +238,7 @@ function ProductForm() {
 
         <div className={s.actions}>
           <button type="submit" className={f.submit} disabled={sending}>{sending ? 'Se salvează…' : 'Salvează produsul'}</button>
-          <Link to="/admin/produse" className={c.back}>Renunță</Link>
+          <Link to={back} className={c.back}>Renunță</Link>
         </div>
       </form>
     </main>
