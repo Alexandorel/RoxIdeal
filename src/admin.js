@@ -41,3 +41,21 @@ export const createCategory = (data) => send('POST', '/api/categories', data, CA
 export const updateCategory = (id, data) => send('PUT', `/api/categories/${id}`, data, CATEGORY_SAVE);
 
 export const deleteCategory = (id) => send('DELETE', `/api/categories/${id}`, undefined, CATEGORY_DELETE);
+
+const BRAND_SAVE = {
+  400: 'Verifică datele brandului.',
+  403: 'Doar administratorii pot modifica brandurile.',
+  404: 'Brandul nu mai există.',
+  409: 'Există deja un brand cu acest nume sau slug.',
+};
+
+// same 409 status, different cause
+const BRAND_DELETE = { ...BRAND_SAVE, 409: 'Brandul are produse. Schimbă-le întâi brandul.' };
+
+export const getBrands = () => send('GET', '/api/brands', undefined, BRAND_SAVE);
+
+export const createBrand = (data) => send('POST', '/api/brands', data, BRAND_SAVE);
+
+export const updateBrand = (id, data) => send('PUT', `/api/brands/${id}`, data, BRAND_SAVE);
+
+export const deleteBrand = (id) => send('DELETE', `/api/brands/${id}`, undefined, BRAND_DELETE);

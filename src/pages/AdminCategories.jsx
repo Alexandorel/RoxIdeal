@@ -125,7 +125,7 @@ export default function AdminCategories() {
               <Field name="name" label="Nume *" error={errors.name}>
                 <input className={f.input} maxLength={255} placeholder="Plăci decorative" {...bind('name')} onChange={setName} />
               </Field>
-              <Field name="slug" label="Slug (în adresă) *" error={errors.slug}>
+              <Field name="slug" label="Slug (pentru filtrare) *" error={errors.slug}>
                 <input className={f.input} maxLength={255} placeholder="placi-decorative" {...bind('slug')} onChange={setField('slug')} />
               </Field>
               <Field name="title" label="Titlu în catalog *" error={errors.title}>

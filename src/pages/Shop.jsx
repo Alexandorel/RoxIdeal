@@ -41,7 +41,7 @@ export default function Shop() {
   const q = (params.get('q') || '').trim();
   const finRaw = (params.get('fin') || '').split(',');
   const fin = finishes.map((f) => f.id).filter((id) => finRaw.includes(id));
-  const brands = [...new Set(products.map((p) => p.brand).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ro'));
+  const brands = [...new Set(products.map((p) => p.brand?.name).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ro'));
   const brandRaw = (params.get('brand') || '').split(',');
   const brand = brands.filter((b) => brandRaw.includes(b));
   const stock = params.has('stoc');
@@ -60,10 +60,10 @@ export default function Shop() {
   const filtered = products.filter((p) =>
     (cat === 'toate' || p.cat === cat) &&
     (!fin.length || fin.includes(p.finish)) &&
-    (!brand.length || brand.includes(p.brand)) &&
+    (!brand.length || brand.includes(p.brand?.name)) &&
     (!stock || p.stock) &&
     (!fav || favs[p.id]) &&
-    (!query || norm(`${p.name} ${p.brand ?? ''} ${p.spec ?? ''}`).includes(query)));
+    (!query || norm(`${p.name} ${p.brand?.name ?? ''} ${p.spec ?? ''}`).includes(query)));
   const list = sorters[sort] ? [...filtered].sort(sorters[sort]) : filtered;
 
   const chips = [];

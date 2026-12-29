@@ -62,7 +62,7 @@ export default function ProductDetail() {
         </div>
 
         <div className={s.info}>
-          {p.brand && <div className={s.brand}>{p.brand}</div>}
+          {p.brand && <div className={s.brand}>{p.brand.name}</div>}
           <h1 className={s.name}>{p.name}</h1>
           {p.spec && <div className={s.spec}>{p.spec}</div>}
 
