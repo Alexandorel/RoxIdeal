@@ -25,3 +25,19 @@ export const createProduct = (data) => send('POST', '/api/products', data, MESSA
 export const updateProduct = (id, data) => send('PUT', `/api/products/${id}`, data, MESSAGES);
 
 export const deleteProduct = (id) => send('DELETE', `/api/products/${id}`, undefined, MESSAGES);
+
+const CATEGORY_SAVE = {
+  400: 'Verifică datele categoriei.',
+  403: 'Doar administratorii pot modifica categoriile.',
+  404: 'Categoria nu mai există.',
+  409: 'Există deja o categorie cu acest slug.',
+};
+
+// same 409 status, different cause
+const CATEGORY_DELETE = { ...CATEGORY_SAVE, 409: 'Categoria are produse. Mută-le întâi în altă categorie.' };
+
+export const createCategory = (data) => send('POST', '/api/categories', data, CATEGORY_SAVE);
+
+export const updateCategory = (id, data) => send('PUT', `/api/categories/${id}`, data, CATEGORY_SAVE);
+
+export const deleteCategory = (id) => send('DELETE', `/api/categories/${id}`, undefined, CATEGORY_DELETE);
