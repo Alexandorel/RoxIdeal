@@ -1,21 +1,40 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 import { useCart } from '../CartContext';
 import { money } from '../format';
+import QuantityInput from './QuantityInput';
 import s from './CartDrawer.module.css';
 
-export default function CartDrawer({ open, onClose }) {
+export default function CartDrawer({ open, added, onClose }) {
   const ref = useRef(null);
   const { user } = useAuth();
-  const { cart } = useCart();
+  const { cart, setQuantity } = useCart();
   const { pathname, search } = useLocation();
+  const [busyId, setBusyId] = useState(null);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     const dialog = ref.current;
     if (open && !dialog.open) dialog.showModal();
     if (!open && dialog.open) dialog.close();
+    if (!open) setError(null);
   }, [open]);
+
+  // one request at a time; 
+  // only the busy row looks disabled
+  const change = async (productId, quantity) => {
+    if (busyId) return;
+    setBusyId(productId);
+    setError(null);
+    try {
+      await setQuantity(productId, quantity);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusyId(null);
+    }
+  };
 
   let body;
   if (user === null) {
@@ -34,6 +53,7 @@ export default function CartDrawer({ open, onClose }) {
   } else {
     body = (
       <>
+        {error && <p role="alert" className={s.error}>{error}</p>}
         <ul className={s.list}>
           {cart.items.map((i) => (
             <li key={i.productId} className={s.item}>
@@ -41,6 +61,9 @@ export default function CartDrawer({ open, onClose }) {
               <div className={s.info}>
                 <Link to={`/produs/${i.productId}`} className={s.name} onClick={onClose}>{i.name}</Link>
                 <div className={s.meta}>{i.quantity} × {money(i.price)}</div>
+                {i.quantity > i.stock && <div className={s.warn}>Doar {i.stock} în stoc</div>}
+                <QuantityInput quantity={i.quantity} stock={i.stock} name={i.name}
+                               busy={busyId === i.productId} onChange={(q) => change(i.productId, q)} />
               </div>
               <div className={s.subtotal}>{money(i.subtotal)}</div>
             </li>
@@ -64,6 +87,7 @@ export default function CartDrawer({ open, onClose }) {
           <h2 id="cart-drawer-title" className={s.title}>Coșul tău</h2>
           <button type="button" className={s.close} onClick={onClose} aria-label="Închide coșul">×</button>
         </div>
+        {added && <p role="status" className={s.added}>✓ Produs adăugat în coș</p>}
         {body}
       </div>
     </dialog>

@@ -3,6 +3,7 @@ import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 import { useCart } from '../CartContext';
 import { money } from '../format';
+import QuantityInput from '../components/QuantityInput';
 import s from './Cart.module.css';
 
 function Empty({ title, children }) {
@@ -19,7 +20,7 @@ function Empty({ title, children }) {
 export default function Cart() {
   const { user } = useAuth();
   const { cart, setQuantity, remove, clear } = useCart();
-  const [busy, setBusy] = useState(false);
+  const [busyId, setBusyId] = useState(null);
   const [error, setError] = useState(null);
 
   if (user === undefined) return <Empty title="Se încarcă…" />;
@@ -34,20 +35,22 @@ export default function Cart() {
   }
 
   // one request at a time
-  const act = async (call) => {
-    setBusy(true);
+  // only the busy row looks disabled
+  const act = async (id, call) => {
+    if (busyId) return;
+    setBusyId(id);
     setError(null);
     try {
       await call();
     } catch (err) {
       setError(err.message);
     } finally {
-      setBusy(false);
+      setBusyId(null);
     }
   };
 
   const onClear = () => {
-    if (window.confirm('Golești coșul? Toate produsele vor fi scoase.')) act(clear);
+    if (window.confirm('Golești coșul? Toate produsele vor fi scoase.')) act('all', clear);
   };
 
   return (
@@ -67,14 +70,11 @@ export default function Cart() {
                 {i.quantity > i.stock && <div className={s.warn}>Doar {i.stock} în stoc</div>}
               </div>
               <div className={s.qty}>
-                <button type="button" onClick={() => act(() => setQuantity(i.productId, i.quantity - 1))}
-                        disabled={busy || i.quantity <= 1} aria-label={`Scade cantitatea pentru ${i.name}`}>−</button>
-                <span>{i.quantity}</span>
-                <button type="button" onClick={() => act(() => setQuantity(i.productId, i.quantity + 1))}
-                        disabled={busy || i.quantity >= i.stock} aria-label={`Crește cantitatea pentru ${i.name}`}>+</button>
+                <QuantityInput quantity={i.quantity} stock={i.stock} name={i.name} busy={busyId === i.productId}
+                               onChange={(q) => act(i.productId, () => setQuantity(i.productId, q))} />
               </div>
               <div className={s.subtotal}>{money(i.subtotal)}</div>
-              <button type="button" className={s.remove} onClick={() => act(() => remove(i.productId))} disabled={busy}>
+              <button type="button" className={s.remove} onClick={() => act(i.productId, () => remove(i.productId))} disabled={busyId === i.productId}>
                 Șterge
               </button>
             </li>
@@ -84,7 +84,8 @@ export default function Cart() {
         <aside className={s.summary}>
           <div className={s.row}><span>Produse</span><span>{cart.count}</span></div>
           <div className={`${s.row} ${s.total}`}><span>Total</span><span>{money(cart.total)}</span></div>
-          <button type="button" className={s.clear} onClick={onClear} disabled={busy}>Golește coșul</button>
+          <Link to="/finalizare" className={s.checkout}>Finalizează comanda</Link>
+          <button type="button" className={s.clear} onClick={onClear} disabled={busyId !== null}>Golește coșul</button>
         </aside>
       </div>
     </main>
