@@ -184,6 +184,13 @@
 
 .menuRegister:hover { text-decoration: underline; }
 
+.hello {
+  margin: 0;
+  padding: 18px 20px 14px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
 .menuList {
   margin: 0;
   padding: 6px 0;

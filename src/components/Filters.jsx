@@ -45,7 +45,7 @@ export default function Filters({ cat, fin, stock, fav, set, reset }) {
       </div>
       <div className={s.promo}>
         <div className={s.promoTitle}>Nu știi cât îți trebuie?</div>
-        <div className={s.promoText}>Pe pagina fiecărui riflaj ai un calculator de necesar după suprafață.</div>
+        <div className={s.promoText}>Pe pagina fiecărui riflaj vezi câți m² acoperă o bucată.</div>
       </div>
     </aside>
   );

@@ -70,18 +70,21 @@ export default function Header() {
             <div className={s.accountWrap} ref={accountRef}
                  onMouseEnter={openMenu} onMouseLeave={closeSoon} onFocus={openMenu}
                  onBlur={(e) => !accountRef.current.contains(e.relatedTarget) && closeMenu()}>
-              <Link to={user ? '/cont' : '/login'} className={s.account} aria-expanded={open} aria-controls="account-menu" onClick={closeMenu}>
+              <Link to={user ? '/cont' : '/login'} className={s.account} aria-expanded={open} aria-controls="account-menu"
+                    aria-label={user ? `Contul meu, ${user.firstName}` : undefined} onClick={closeMenu}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
-                {user ? `Salut, ${user.firstName}` : 'Contul meu'}
+                Contul meu
               </Link>
               {open && (
                 <div id="account-menu" className={s.accountMenu}>
-                  <div className={s.menuIntro}>
-                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="10" r="3.2" /><path d="M6.2 18.6c1.3-2.3 3.4-3.6 5.8-3.6s4.5 1.3 5.8 3.6" /></svg>
-                    {user
-                      ? <p>Ești conectat ca <strong>{user.email}</strong>.</p>
-                      : <p>Intră în contul tău Roxideal pentru a comanda mai rapid și a-ți urmări comenzile.</p>}
-                  </div>
+                  {user ? (
+                    <p className={s.hello}>Salut, {user.firstName}</p>
+                  ) : (
+                    <div className={s.menuIntro}>
+                      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="10" r="3.2" /><path d="M6.2 18.6c1.3-2.3 3.4-3.6 5.8-3.6s4.5 1.3 5.8 3.6" /></svg>
+                      <p>Intră în contul tău Roxideal pentru a comanda mai rapid și a-ți urmări comenzile.</p>
+                    </div>
+                  )}
                   {user ? (
                     <ul className={s.menuList}>
                       <li><Link to="/cont" className={s.menuItem} onClick={closeMenu}>Contul meu</Link></li>

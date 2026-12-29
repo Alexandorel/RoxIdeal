@@ -3,19 +3,20 @@ import Filters from '../components/Filters';
 import ProductCard from '../components/ProductCard';
 import { catUrl } from '../format';
 import { useShop } from '../ShopContext';
+import { whatsappUrl } from '../contact';
 import s from './Shop.module.css';
 
 const benefits = [
   { title: 'Livrare la șantier', text: '[ZONE ȘI TERMENE LIVRARE]', icon: <><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7z" /><circle cx="6" cy="18" r="1.6" /><circle cx="17" cy="18" r="1.6" /></> },
   { title: 'Montaj Roxid Montaje', text: 'Echipă proprie, la cerere', icon: <><path d="M14.5 5.5l4 4L9 19H5v-4z" /><path d="M12.5 7.5l4 4" /></> },
   { title: 'Produse originale San Marco', text: 'Distribuitor autorizat', icon: <><path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z" /><path d="M9 12l2 2 4-4" /></> },
-  { title: 'Card, ramburs sau OP', text: 'Factură pe firmă sau persoană fizică', icon: <><rect x="3" y="6" width="18" height="13" rx="2" /><path d="M3 10h18M7 15h3" /></> },
+  { title: 'Comenzile tale, într-un loc', text: 'Istoric și detalii în contul tău', icon: <><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 8h6M9 12h6M9 16h4" /></> },
 ];
 
 const steps = [
   { n: '01', title: 'Alegi materialele', text: 'Filtrezi după finisaj și categorie, salvezi la favorite.' },
-  { n: '02', title: 'Calculezi necesarul', text: 'Introduci suprafața, iar noi îți spunem câte bucăți îți trebuie.' },
-  { n: '03', title: 'Comanzi online', text: 'Plătești cu cardul, ramburs sau prin ordin de plată.' },
+  { n: '02', title: 'Verifici acoperirea', text: 'Vezi câți m² acoperă fiecare bucată, ca să știi cât să comanzi.' },
+  { n: '03', title: 'Comanzi online', text: 'Trimiți comanda din coș, cu adresa de livrare.' },
   { n: '04', title: 'Livrăm și montăm', text: 'La șantier, iar dacă vrei, cu echipa Roxid Montaje.' },
 ];
 
@@ -183,10 +184,12 @@ export default function Shop() {
           <div className={s.smText}>
             <div className={s.eyebrow}>Roxideal × San Marco</div>
             <h2 className={`${s.h2} ${s.tight}`}>Finisaje decorative italiene, alese împreună cu tine.</h2>
-            <p>Tencuieli decorative și vopsele de interior San Marco, cu recomandări de nuanță și consum calculate pentru suprafața ta.</p>
+            <p>Tencuieli decorative și vopsele de interior San Marco, cu recomandări de nuanță pentru spațiul tău.</p>
             <div className={s.actions}>
               <Link to={catUrl('sanmarco')} className={s.btnDark}>Vezi produsele San Marco</Link>
-              <a href="#consultanta" className={s.btnOutline}>Cere consultanță</a>
+              <a href={whatsappUrl('Bună ziua! Aș dori consultanță pentru finisajele San Marco.')}
+                 target="_blank" rel="noopener noreferrer" className={s.btnOutline}
+                 aria-label="Cere consultanță pe WhatsApp (se deschide într-o filă nouă)">Cere consultanță</a>
             </div>
           </div>
         </div>
