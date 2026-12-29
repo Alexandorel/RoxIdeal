@@ -76,7 +76,7 @@ export default function Header() {
                     {user ? (
                       <>
                         <Link to="/comenzi" className={s.menuLogin} onClick={() => setOpen(false)}>Comenzile mele</Link>
-                        <button type="button" className={s.menuRegister} onClick={() => { setOpen(false); logout(); }}>Ieșire</button>
+                        <button type="button" className={s.menuRegister} onClick={async () => { setOpen(false); await logout(); navigate('/login'); }}>Ieșire</button>
                       </>
                     ) : (
                       <>
