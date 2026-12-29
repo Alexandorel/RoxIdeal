@@ -147,8 +147,9 @@
 
 .menuActions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
+  gap: 12px 20px;
   padding: 16px 20px;
   background: var(--bg);
   border-radius: 0 0 8px 8px;
@@ -182,6 +183,52 @@
 }
 
 .menuRegister:hover { text-decoration: underline; }
+
+.menuList {
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 8px 8px;
+  overflow: hidden;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0 20px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.menuItem:hover { background: var(--sand); color: var(--ink); }
+
+.menuItem:focus-visible {
+  outline: none;
+  background: var(--sand);
+  box-shadow: inset 3px 0 0 var(--ink);
+}
+
+.menuSep {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.menuLogout {
+  color: var(--muted);
+  font-weight: 500;
+}
 
 .favs {
   display: flex;
