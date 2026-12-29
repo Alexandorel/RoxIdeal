@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 import { useShop } from '../ShopContext';
-import AdminOnly from '../components/AdminOnly';
 import { createProduct, getCategories, getFinishes, getProduct, updateProduct } from '../admin';
 import f from '../components/AuthLayout.module.css';
 import a from './Account.module.css';
@@ -46,7 +45,7 @@ function Field({ name, label, error, children }) {
 }
 
 export default function AdminProductForm() {
-  return <AdminOnly><ProductForm /></AdminOnly>;
+  return <ProductForm />;
 }
 
 function ProductForm() {

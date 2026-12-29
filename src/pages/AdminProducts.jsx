@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 import { useShop } from '../ShopContext';
-import AdminOnly from '../components/AdminOnly';
 import { deleteProduct, getProducts } from '../admin';
 import { money } from '../format';
 import f from '../components/AuthLayout.module.css';
@@ -10,7 +9,7 @@ import c from './Cart.module.css';
 import s from './AdminProducts.module.css';
 
 export default function AdminProducts() {
-  return <AdminOnly><ProductTable /></AdminOnly>;
+  return <ProductTable />;
 }
 
 function ProductTable() {

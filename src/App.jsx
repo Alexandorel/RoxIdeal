@@ -4,6 +4,7 @@ import { CartProvider } from './CartContext';
 import { ShopProvider } from './ShopContext';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import AdminLayout from './components/AdminLayout';
 import Shop from './pages/Shop';
 import ProductDetail from './pages/ProductDetail';
 import Cart from './pages/Cart';
@@ -41,9 +42,11 @@ export default function App() {
                 <Route path="/comenzi" element={<Orders />} />
                 <Route path="/cont" element={<Account />} />
                 <Route path="/cont/siguranta" element={<Security />} />
-                <Route path="/admin/produse" element={<AdminProducts />} />
-                <Route path="/admin/produse/nou" element={<AdminProductForm />} />
-                <Route path="/admin/produse/:id" element={<AdminProductForm />} />
+              </Route>
+              <Route path="/admin" element={<AdminLayout />}>
+                <Route path="produse" element={<AdminProducts />} />
+                <Route path="produse/nou" element={<AdminProductForm />} />
+                <Route path="produse/:id" element={<AdminProductForm />} />
               </Route>
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
