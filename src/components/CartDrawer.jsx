@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 import { useCart } from '../CartContext';
 import { money } from '../format';
+import QuantityInput from './QuantityInput';
 import s from './CartDrawer.module.css';
 
 export default function CartDrawer({ open, added, onClose }) {
@@ -10,7 +11,7 @@ export default function CartDrawer({ open, added, onClose }) {
   const { user } = useAuth();
   const { cart, setQuantity } = useCart();
   const { pathname, search } = useLocation();
-  const [busy, setBusy] = useState(false);
+  const [busyId, setBusyId] = useState(null);
   const [error, setError] = useState(null);
 
   useEffect(() => {
@@ -20,16 +21,18 @@ export default function CartDrawer({ open, added, onClose }) {
     if (!open) setError(null);
   }, [open]);
 
-  // one request at a time
+  // one request at a time; 
+  // only the busy row looks disabled
   const change = async (productId, quantity) => {
-    setBusy(true);
+    if (busyId) return;
+    setBusyId(productId);
     setError(null);
     try {
       await setQuantity(productId, quantity);
     } catch (err) {
       setError(err.message);
     } finally {
-      setBusy(false);
+      setBusyId(null);
     }
   };
 
@@ -59,13 +62,8 @@ export default function CartDrawer({ open, added, onClose }) {
                 <Link to={`/produs/${i.productId}`} className={s.name} onClick={onClose}>{i.name}</Link>
                 <div className={s.meta}>{i.quantity} × {money(i.price)}</div>
                 {i.quantity > i.stock && <div className={s.warn}>Doar {i.stock} în stoc</div>}
-                <div className={s.qty}>
-                  <button type="button" onClick={() => change(i.productId, i.quantity - 1)}
-                          disabled={busy || i.quantity <= 1} aria-label={`Scade cantitatea pentru ${i.name}`}>−</button>
-                  <span>{i.quantity}</span>
-                  <button type="button" onClick={() => change(i.productId, i.quantity + 1)}
-                          disabled={busy || i.quantity >= i.stock} aria-label={`Crește cantitatea pentru ${i.name}`}>+</button>
-                </div>
+                <QuantityInput quantity={i.quantity} stock={i.stock} name={i.name}
+                               busy={busyId === i.productId} onChange={(q) => change(i.productId, q)} />
               </div>
               <div className={s.subtotal}>{money(i.subtotal)}</div>
             </li>
