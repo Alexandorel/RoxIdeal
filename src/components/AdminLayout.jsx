@@ -6,6 +6,7 @@ import s from './AdminLayout.module.css';
 const SECTIONS = [
   { to: '/admin', label: 'Panou', end: true },
   { to: '/admin/produse', label: 'Produse' },
+  { to: '/admin/categorii', label: 'Categorii' },
 ];
 
 // guarded once here, so every /admin/* page is covered

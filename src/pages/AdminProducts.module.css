@@ -146,6 +146,8 @@
 
 .actions button { color: var(--error); }
 
+.actions .edit { color: var(--brown-2); }
+
 .actions a:hover,
 .actions button:hover { text-decoration: underline; }
 

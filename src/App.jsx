@@ -15,6 +15,7 @@ import Security from './pages/Security';
 import AdminDashboard from './pages/AdminDashboard';
 import AdminProducts from './pages/AdminProducts';
 import AdminProductForm from './pages/AdminProductForm';
+import AdminCategories from './pages/AdminCategories';
 import Login from './pages/Login';
 import Register from './pages/Register';
 
@@ -49,6 +50,7 @@ export default function App() {
                 <Route path="produse" element={<AdminProducts />} />
                 <Route path="produse/nou" element={<AdminProductForm />} />
                 <Route path="produse/:id" element={<AdminProductForm />} />
+                <Route path="categorii" element={<AdminCategories />} />
               </Route>
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
