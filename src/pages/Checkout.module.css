@@ -1,0 +1,52 @@
+.form {
+  flex: 1 1 560px;
+  min-width: 0;
+  padding: 24px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.heading {
+  margin: 0;
+  font-size: 18px;
+}
+
+.short { max-width: 180px; }
+
+.notes {
+  height: auto;
+  padding: 12px 14px;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.line > span:first-child { overflow-wrap: anywhere; }
+
+.line > span:last-child {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.back {
+  text-align: center;
+  font-weight: 600;
+}
+
+.text { margin: 0; }
