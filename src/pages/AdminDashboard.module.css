@@ -1,0 +1,37 @@
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.stat {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--line-2);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--muted);
+}
+
+.stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: var(--ink);
+}
+
+.bad { border-left-color: var(--error-strong); }
+
+.warn { border-left-color: var(--gold); }
+
+.shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.heading {
+  margin: 8px 0 0;
+  font-size: 20px;
+}

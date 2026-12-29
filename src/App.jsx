@@ -12,6 +12,7 @@ import Checkout from './pages/Checkout';
 import Orders from './pages/Orders';
 import Account from './pages/Account';
 import Security from './pages/Security';
+import AdminDashboard from './pages/AdminDashboard';
 import AdminProducts from './pages/AdminProducts';
 import AdminProductForm from './pages/AdminProductForm';
 import Login from './pages/Login';
@@ -44,6 +45,7 @@ export default function App() {
                 <Route path="/cont/siguranta" element={<Security />} />
               </Route>
               <Route path="/admin" element={<AdminLayout />}>
+                <Route index element={<AdminDashboard />} />
                 <Route path="produse" element={<AdminProducts />} />
                 <Route path="produse/nou" element={<AdminProductForm />} />
                 <Route path="produse/:id" element={<AdminProductForm />} />
