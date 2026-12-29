@@ -10,6 +10,11 @@ const MESSAGES = {
 
 export const getProducts = () => send('GET', '/api/products', undefined, MESSAGES);
 
+// ShopContext keeps only slugs; the form needs numeric ids
+export const getCategories = () => send('GET', '/api/categories', undefined, MESSAGES);
+
+export const getFinishes = () => send('GET', '/api/finishes', undefined, MESSAGES);
+
 export const getProduct = (id) => send('GET', `/api/products/${id}`, undefined, MESSAGES);
 
 export const createProduct = (data) => send('POST', '/api/products', data, MESSAGES);

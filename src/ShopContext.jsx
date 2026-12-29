@@ -32,7 +32,8 @@ export function ShopProvider({ children }) {
     localStorage.setItem('favs', JSON.stringify(favs));
   }, [favs]);
 
-  useEffect(() => {
+  // also called by the admin panel after a change, so the catalog isn't stale
+  const reload = () =>
     Promise.all([getJson('/api/products'), getJson('/api/categories'), getJson('/api/finishes')])
       .then(([ps, cs, fs]) => {
         setProducts(ps.sort(byId).map(toProduct));
@@ -41,6 +42,9 @@ export function ShopProvider({ children }) {
         setStatus('ready');
       })
       .catch(() => setStatus('error'));
+
+  useEffect(() => {
+    reload();
   }, []);
 
   const toggleFav = (id) => setFavs((f) => {
@@ -51,7 +55,7 @@ export function ShopProvider({ children }) {
   });
 
   return (
-    <ShopContext.Provider value={{ favs, toggleFav, products, categories, finishes, status }}>
+    <ShopContext.Provider value={{ favs, toggleFav, products, categories, finishes, status, reload }}>
       {children}
     </ShopContext.Provider>
   );

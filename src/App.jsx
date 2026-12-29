@@ -11,6 +11,7 @@ import Checkout from './pages/Checkout';
 import Orders from './pages/Orders';
 import Account from './pages/Account';
 import Security from './pages/Security';
+import AdminProducts from './pages/AdminProducts';
 import Login from './pages/Login';
 import Register from './pages/Register';
 
@@ -39,6 +40,7 @@ export default function App() {
                 <Route path="/comenzi" element={<Orders />} />
                 <Route path="/cont" element={<Account />} />
                 <Route path="/cont/siguranta" element={<Security />} />
+                <Route path="/admin/produse" element={<AdminProducts />} />
               </Route>
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
