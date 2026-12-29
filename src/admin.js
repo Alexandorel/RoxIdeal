@@ -1,0 +1,19 @@
+import { send } from './auth';
+
+// 409: the server's text is in English
+const MESSAGES = {
+  400: 'Verifică datele produsului.',
+  403: 'Doar administratorii pot modifica produsele.',
+  404: 'Produsul sau categoria nu mai există.',
+  409: 'Există deja un produs cu acest cod.',
+};
+
+export const getProducts = () => send('GET', '/api/products', undefined, MESSAGES);
+
+export const getProduct = (id) => send('GET', `/api/products/${id}`, undefined, MESSAGES);
+
+export const createProduct = (data) => send('POST', '/api/products', data, MESSAGES);
+
+export const updateProduct = (id, data) => send('PUT', `/api/products/${id}`, data, MESSAGES);
+
+export const deleteProduct = (id) => send('DELETE', `/api/products/${id}`, undefined, MESSAGES);
