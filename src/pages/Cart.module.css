@@ -135,6 +135,18 @@
   font-weight: 700;
 }
 
+.checkout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+}
+
 .clear {
   height: 44px;
   border: 1px solid var(--ink);

@@ -84,6 +84,7 @@ export default function Cart() {
         <aside className={s.summary}>
           <div className={s.row}><span>Produse</span><span>{cart.count}</span></div>
           <div className={`${s.row} ${s.total}`}><span>Total</span><span>{money(cart.total)}</span></div>
+          <Link to="/finalizare" className={s.checkout}>Finalizează comanda</Link>
           <button type="button" className={s.clear} onClick={onClear} disabled={busy}>Golește coșul</button>
         </aside>
       </div>
