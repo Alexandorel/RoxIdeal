@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, Navigate, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 import AuthLayout from '../components/AuthLayout';
 import PasswordInput from '../components/PasswordInput';
@@ -9,7 +9,9 @@ import s from '../components/AuthLayout.module.css';
 export const safeNext = (path) => (/^\/(?![/\\])/.test(path ?? '') ? path : '/');
 
 export default function Login() {
-  const [email, setEmail] = useState('');
+  // set by Security.jsx after an email change
+  const { state } = useLocation();
+  const [email, setEmail] = useState(state?.email ?? '');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');
@@ -47,6 +49,7 @@ export default function Login() {
         <p className={s.lead}>Intră în cont cu emailul și parola.</p>
       </div>
 
+      {state?.notice && !message && <p className={s.notice} role="status">{state.notice}</p>}
       {message && <p className={s.alert} role="alert">{message}</p>}
 
       <form className={s.form} onSubmit={onSubmit} noValidate>

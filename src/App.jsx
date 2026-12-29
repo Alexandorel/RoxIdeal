@@ -9,6 +9,8 @@ import ProductDetail from './pages/ProductDetail';
 import Cart from './pages/Cart';
 import Checkout from './pages/Checkout';
 import Orders from './pages/Orders';
+import Account from './pages/Account';
+import Security from './pages/Security';
 import Login from './pages/Login';
 import Register from './pages/Register';
 
@@ -35,6 +37,8 @@ export default function App() {
                 <Route path="/cos" element={<Cart />} />
                 <Route path="/finalizare" element={<Checkout />} />
                 <Route path="/comenzi" element={<Orders />} />
+                <Route path="/cont" element={<Account />} />
+                <Route path="/cont/siguranta" element={<Security />} />
               </Route>
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />

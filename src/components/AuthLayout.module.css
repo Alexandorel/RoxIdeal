@@ -187,6 +187,16 @@
   line-height: 1.45;
 }
 
+.notice {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
 .form {
   display: flex;
   flex-direction: column;
