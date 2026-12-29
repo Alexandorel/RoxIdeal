@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import * as api from './auth';
+import * as account from './account';
 
 const AuthContext = createContext(null);
 
@@ -27,8 +28,20 @@ export function AuthProvider({ children }) {
     setUser(null);
   };
 
+  const changePhone = async (phone) => {
+    const updated = await account.changePhone(phone);
+    setUser(updated);
+    return updated;
+  };
+
+  // the server already cleared the cookie
+  const changeEmail = async (currentPassword, email) => {
+    await account.changeEmail(currentPassword, email);
+    setUser(null);
+  };
+
   return (
-    <AuthContext.Provider value={{ user, login, register, logout }}>
+    <AuthContext.Provider value={{ user, login, register, logout, changePhone, changeEmail }}>
       {children}
     </AuthContext.Provider>
   );
