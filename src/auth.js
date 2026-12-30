@@ -14,10 +14,12 @@ export async function send(method, url, body, messages = MESSAGES) {
   let res;
   try {
     if (method !== 'GET' && !readCookie('XSRF-TOKEN')) await fetch('/api/auth/csrf');
+    const form = body instanceof FormData;
     res = await fetch(url, {
       method,
-      headers: { 'Content-Type': 'application/json', 'X-XSRF-TOKEN': readCookie('XSRF-TOKEN') ?? '' },
-      body: body && JSON.stringify(body),
+      // FormData: the browser sets the multipart Content-Type itself
+      headers: { ...(!form && { 'Content-Type': 'application/json' }), 'X-XSRF-TOKEN': readCookie('XSRF-TOKEN') ?? '' },
+      body: form ? body : body && JSON.stringify(body),
     });
   } catch {
     throw fail(0);

@@ -37,8 +37,8 @@ export default function Filters({ cat, fin, brands, brand, stock, fav, set, rese
           <div className={s.label}>Brand</div>
           <div className={s.chips}>
             {brands.map((b) => (
-              <button key={b} type="button" className={s.chip} aria-pressed={brand.includes(b)} onClick={() => toggle('brand', brand, b)}>
-                {b}
+              <button key={b.slug} type="button" className={s.chip} aria-pressed={brand.includes(b.slug)} onClick={() => toggle('brand', brand, b.slug)}>
+                {b.name}
               </button>
             ))}
           </div>

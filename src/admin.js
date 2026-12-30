@@ -26,6 +26,22 @@ export const updateProduct = (id, data) => send('PUT', `/api/products/${id}`, da
 
 export const deleteProduct = (id) => send('DELETE', `/api/products/${id}`, undefined, MESSAGES);
 
+const IMAGE = {
+  403: 'Doar administratorii pot modifica produsele.',
+  404: 'Produsul nu mai există.',
+  413: 'Poza e prea mare (maxim 5 MB).',
+};
+
+export const MAX_IMAGE_MB = 5;
+
+export const uploadImage = (id, file) => {
+  const body = new FormData();
+  body.append('file', file);
+  return send('PUT', `/api/products/${id}/image`, body, IMAGE);
+};
+
+export const removeImage = (id) => send('DELETE', `/api/products/${id}/image`, undefined, IMAGE);
+
 const CATEGORY_SAVE = {
   400: 'Verifică datele categoriei.',
   403: 'Doar administratorii pot modifica categoriile.',
