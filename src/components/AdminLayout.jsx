@@ -7,6 +7,7 @@ const SECTIONS = [
   { to: '/admin', label: 'Panou', end: true },
   { to: '/admin/produse', label: 'Produse' },
   { to: '/admin/categorii', label: 'Categorii' },
+  { to: '/admin/branduri', label: 'Branduri' },
 ];
 
 // guarded once here, so every /admin/* page is covered

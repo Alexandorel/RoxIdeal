@@ -95,7 +95,7 @@ export default function AdminProducts() {
     .filter((p) => matches(p.category?.slug, params.get('categorie')))
     .filter((p) => !stock || stock.test(p.stock))
     .filter((p) => matches(p.finish?.slug ?? null, params.get('finisaj')))
-    .filter((p) => matches(p.brand || null, params.get('brand')))
+    .filter((p) => matches(p.brand?.slug ?? null, params.get('brand')))
     .sort((a, b) => {
       const va = column.value(a);
       const vb = column.value(b);
@@ -106,7 +106,7 @@ export default function AdminProducts() {
 
   const categories = uniqueBy(products?.map((p) => p.category).filter(Boolean) ?? [], 'slug');
   const finishes = uniqueBy(products?.map((p) => p.finish).filter(Boolean) ?? [], 'slug');
-  const brands = [...new Set(products?.map((p) => p.brand).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ro'));
+  const brands = uniqueBy(products?.map((p) => p.brand).filter(Boolean) ?? [], 'slug').sort((a, b) => a.name.localeCompare(b.name, 'ro'));
   const filtered = FILTER_KEYS.some((k) => params.get(k));
 
   const select = (key, label, options) => (
@@ -142,7 +142,7 @@ export default function AdminProducts() {
           <option value={NONE}>Fără finisaj</option>
         </>)}
         {select('brand', 'Brand', <>
-          {brands.map((x) => <option key={x} value={x}>{x}</option>)}
+          {brands.map((x) => <option key={x.slug} value={x.slug}>{x.name}</option>)}
           <option value={NONE}>Fără brand</option>
         </>)}
       </div>

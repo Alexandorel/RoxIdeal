@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 import { useShop } from '../ShopContext';
-import { createProduct, getCategories, getFinishes, getProduct, updateProduct } from '../admin';
+import { createProduct, getBrands, getCategories, getFinishes, getProduct, updateProduct } from '../admin';
 import f from '../components/AuthLayout.module.css';
 import a from './Account.module.css';
 import c from './Cart.module.css';
@@ -18,14 +18,14 @@ const SWATCHES = [
 ];
 
 const EMPTY = {
-  name: '', sku: '', price: '', stock: '0', unit: 'BUC', categoryId: '', finishId: '', brand: '', spec: '',
+  name: '', sku: '', price: '', stock: '0', unit: 'BUC', categoryId: '', finishId: '', brandId: '', spec: '',
   tag: '', coverage: '', swatch: '', description: '', care: '', specs: [], imageUrl: null,
 };
 
 const toForm = (p) => ({
   name: p.name, sku: p.sku, price: String(p.price), stock: String(p.stock), unit: p.unit,
   categoryId: String(p.category?.id ?? ''), finishId: String(p.finish?.id ?? ''),
-  brand: p.brand ?? '', spec: p.spec ?? '', tag: p.tag ?? '', coverage: p.coverage == null ? '' : String(p.coverage),
+  brandId: String(p.brand?.id ?? ''), spec: p.spec ?? '', tag: p.tag ?? '', coverage: p.coverage == null ? '' : String(p.coverage),
   swatch: p.swatch ?? '', description: p.description ?? '', care: p.care ?? '', specs: p.specs ?? [], imageUrl: p.imageUrl,
 });
 
@@ -58,6 +58,7 @@ function ProductForm() {
   const [form, setForm] = useState(id ? null : EMPTY);
   const [categories, setCategories] = useState([]);
   const [finishes, setFinishes] = useState([]);
+  const [brands, setBrands] = useState([]);
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');
   const [sending, setSending] = useState(false);
@@ -70,11 +71,12 @@ function ProductForm() {
 
   useEffect(() => {
     let ignore = false;
-    Promise.all([getCategories(), getFinishes(), id ? getProduct(id) : null]).then(
-      ([cs, fs, p]) => {
+    Promise.all([getCategories(), getFinishes(), getBrands(), id ? getProduct(id) : null]).then(
+      ([cs, fs, bs, p]) => {
         if (ignore) return;
         setCategories(cs);
         setFinishes(fs);
+        setBrands(bs);
         if (p) setForm(toForm(p));
       },
       (err) => !ignore && fail(err),
@@ -114,7 +116,7 @@ function ProductForm() {
       name: form.name.trim(), sku: form.sku.trim(), price, stock, unit: form.unit,
       categoryId: form.categoryId ? Number(form.categoryId) : null,
       finishId: form.finishId ? Number(form.finishId) : null,
-      brand: text(form.brand), spec: text(form.spec), tag: text(form.tag), coverage, swatch: text(form.swatch),
+      brandId: form.brandId ? Number(form.brandId) : null, spec: text(form.spec), tag: text(form.tag), coverage, swatch: text(form.swatch),
       description: text(form.description), care: text(form.care),
       imageUrl: form.imageUrl, // not editable yet: keep what the product had
       specs: form.specs.map((x) => ({ label: x.label.trim(), value: x.value.trim() })),
@@ -182,7 +184,12 @@ function ProductForm() {
                 {finishes.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
               </select>
             </Field>
-            <Field name="brand" error={errors.brand} label="Brand"><input className={f.input} maxLength={255} {...bind('brand')} /></Field>
+            <Field name="brandId" error={errors.brandId} label="Brand">
+              <select className={f.input} {...bind('brandId')}>
+                <option value="">Fără</option>
+                {brands.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
+              </select>
+            </Field>
             <Field name="spec" error={errors.spec} label="Specificație scurtă">
               <input className={f.input} maxLength={255} placeholder="2800 × 120 × 12 mm" {...bind('spec')} />
             </Field>
