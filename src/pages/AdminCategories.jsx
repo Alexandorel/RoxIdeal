@@ -2,15 +2,12 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '../AuthContext';
 import { useShop } from '../ShopContext';
 import { createCategory, deleteCategory, getCategories, getProducts, updateCategory } from '../admin';
+import { slugify } from '../format';
 import f from '../components/AuthLayout.module.css';
 import a from './Account.module.css';
 import c from './Cart.module.css';
 import p from './AdminProducts.module.css';
 import form from './AdminProductForm.module.css';
-
-const slugify = (text) =>
-  text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
 function Field({ name, label, error, children }) {
   return (
