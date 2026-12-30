@@ -65,6 +65,30 @@
 
 .actions button[type='submit'] { width: auto; padding: 0 28px; }
 
+.imageRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.preview,
+.noImage {
+  flex: 0 0 160px;
+  height: 160px;
+  border: 1px solid var(--line-2);
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+.preview { object-fit: cover; }
+
+.noImage {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
 @media (max-width: 560px) {
   .specRow { grid-template-columns: 1fr 48px; }
   .specRow input:nth-child(2) { grid-row: 2; }

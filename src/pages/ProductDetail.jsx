@@ -55,7 +55,9 @@ export default function ProductDetail() {
 
       <div className={s.top}>
         <div className={s.media}>
-          <div className={`sw ${p.cls} ${s.swatch}`} />
+          {p.imageUrl
+            ? <img src={p.imageUrl} alt={p.name} className={`photo ${s.swatch}`} />
+            : <div className={`sw ${p.cls} ${s.swatch}`} />}
           <div className={s.tags}>
             {p.tag && <span className={s.tag}>{p.tag}</span>}
           </div>

@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 import { useShop } from '../ShopContext';
-import { createProduct, getBrands, getCategories, getFinishes, getProduct, updateProduct } from '../admin';
+import {
+  createProduct, getBrands, getCategories, getFinishes, getProduct, MAX_IMAGE_MB, removeImage, updateProduct, uploadImage,
+} from '../admin';
 import f from '../components/AuthLayout.module.css';
 import a from './Account.module.css';
 import c from './Cart.module.css';
@@ -54,14 +56,22 @@ function ProductForm() {
   const { reload } = useShop();
   const navigate = useNavigate();
   // the list's filters and sort, so we return to the same view
-  const back = `/admin/produse${useLocation().state?.search ?? ''}`;
+  const { state } = useLocation();
+  const back = `/admin/produse${state?.search ?? ''}`;
   const [form, setForm] = useState(id ? null : EMPTY);
   const [categories, setCategories] = useState([]);
   const [finishes, setFinishes] = useState([]);
   const [brands, setBrands] = useState([]);
   const [errors, setErrors] = useState({});
-  const [message, setMessage] = useState('');
+
+  const [message, setMessage] = useState(state?.warning ?? '');
   const [sending, setSending] = useState(false);
+  // applied on save: file = upload it
+  // dropped = remove the current image
+  const [image, setImage] = useState({ file: null, preview: null, dropped: false });
+
+  // free the local preview when replaced or when leaving the page
+  useEffect(() => () => image.preview && URL.revokeObjectURL(image.preview), [image.preview]);
 
   const fail = (err) => {
     if (err.status === 401) return logout();
@@ -87,6 +97,19 @@ function ProductForm() {
   const set = (name) => (e) => setForm((v) => ({ ...v, [name]: e.target.value }));
   const setSpec = (i, key) => (e) =>
     setForm((v) => ({ ...v, specs: v.specs.map((x, j) => (j === i ? { ...x, [key]: e.target.value } : x)) }));
+
+  const pickImage = (e) => {
+    const file = e.target.files[0];
+    e.target.value = ''; // lets the same file be picked again
+    if (!file) return;
+    if (file.size > MAX_IMAGE_MB * 1024 * 1024) {
+      setErrors((v) => ({ ...v, image: `Poza are peste ${MAX_IMAGE_MB} MB. Alege una mai mică.` }));
+      return;
+    }
+    setErrors((v) => ({ ...v, image: undefined }));
+    setImage({ file, preview: URL.createObjectURL(file), dropped: false });
+  };
+  const dropImage = () => setImage({ file: null, preview: null, dropped: true });
 
   const bind = (name) => ({
     id: `p-${name}`,
@@ -118,22 +141,46 @@ function ProductForm() {
       finishId: form.finishId ? Number(form.finishId) : null,
       brandId: form.brandId ? Number(form.brandId) : null, spec: text(form.spec), tag: text(form.tag), coverage, swatch: text(form.swatch),
       description: text(form.description), care: text(form.care),
-      imageUrl: form.imageUrl, // not editable yet: keep what the product had
+      imageUrl: form.imageUrl, // changed only by the image calls below
       specs: form.specs.map((x) => ({ label: x.label.trim(), value: x.value.trim() })),
     };
 
     setSending(true);
     setErrors({});
     setMessage('');
+    let saved;
     try {
-      const saved = id ? await updateProduct(id, body) : await createProduct(body);
-      reload();
-      navigate(back, { state: { notice: `Produs salvat: ${saved.name}` } });
+      saved = id ? await updateProduct(id, body) : await createProduct(body);
     } catch (err) {
       fail(err);
       setSending(false);
+      return;
     }
+
+    // second request: the image endpoint needs the product's id
+    try {
+      if (image.file) await uploadImage(saved.id, image.file);
+      else if (image.dropped && saved.imageUrl) await removeImage(saved.id);
+    } catch (err) {
+      if (err.status === 401) return logout();
+      reload();
+      const warning = `Produsul a fost salvat, dar poza nu: ${err.message}`;
+      if (!id) {
+        // the product exists now: a second save must update it, not create a copy
+        navigate(`/admin/produse/${saved.id}`, { replace: true, state: { search: state?.search, warning } });
+        return;
+      }
+      setErrors({ image: err.message });
+      setMessage(warning);
+      setSending(false);
+      return;
+    }
+
+    reload();
+    navigate(back, { state: { notice: `Produs salvat: ${saved.name}` } });
   };
+
+  const shown = image.preview ?? (image.dropped ? null : form?.imageUrl);
 
   if (!form) {
     return (
@@ -172,6 +219,23 @@ function ProductForm() {
                 {categories.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
               </select>
             </Field>
+          </div>
+        </section>
+
+        <section className={a.card} aria-labelledby="image-title">
+          <h2 id="image-title" className={a.heading}>Poză</h2>
+          <div className={s.imageRow}>
+            {shown
+              ? <img src={shown} alt={`Poza produsului ${form.name}`} className={s.preview} />
+              : <div className={s.noImage}>Fără poză</div>}
+            <div>
+              <Field name="image" error={errors.image} label={`Alege poza (JPG, PNG sau WEBP, maxim ${MAX_IMAGE_MB} MB)`}>
+                <input id="p-image" type="file" accept="image/jpeg,image/png,image/webp" onChange={pickImage}
+                       aria-invalid={!!errors.image} aria-describedby={errors.image ? 'p-image-error' : undefined} />
+              </Field>
+              {shown && <button type="button" className={s.addSpec} onClick={dropImage}>Scoate poza</button>}
+              <p className={f.hint}>Se salvează odată cu produsul.</p>
+            </div>
           </div>
         </section>
 

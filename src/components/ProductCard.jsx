@@ -13,7 +13,9 @@ export default function ProductCard({ p }) {
   return (
     <article className={s.card}>
       <Link to={url} className={s.media} aria-label={`Vezi detalii ${p.name}`}>
-        <div className={`sw ${p.cls} ${s.swatch}`} />
+        {p.imageUrl
+          ? <img src={p.imageUrl} alt="" loading="lazy" className={`photo ${s.swatch}`} />
+          : <div className={`sw ${p.cls} ${s.swatch}`} />}
       </Link>
       <div className={s.tags}>
         {p.tag && <span className={s.tag}>{p.tag}</span>}
